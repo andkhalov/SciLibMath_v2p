@@ -3,8 +3,10 @@ FROM python:3.11-slim
 WORKDIR /app
 
 # CPU-only torch keeps the image small (~2 GB vs ~8 GB with CUDA).
+# torchvision (timm dependency) must come from the same index — a PyPI
+# torchvision against CPU torch fails with "operator torchvision::nms does not exist".
 # For GPU inference run outside docker or swap the index URL for a CUDA build.
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

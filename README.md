@@ -41,11 +41,13 @@ uvicorn scilibmath.server:app --host 0.0.0.0 --port 8102
 
 GPU is used automatically when available (`SCILIBMATH_DEVICE=cuda` to force).
 
-### Jupyter notebook
+### Jupyter notebooks
 
-[`notebooks/deploy_and_test.ipynb`](notebooks/deploy_and_test.ipynb) — self-contained
-deployment: installs dependencies, downloads weights, embeds examples in both modes
-and launches the HTTP worker right from the notebook.
+- [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb) — minimal start:
+  weights + model + both modes, no extra setup.
+- [`notebooks/deploy_and_test.ipynb`](notebooks/deploy_and_test.ipynb) — full
+  walkthrough: installs dependencies, downloads weights, embeds examples in both
+  modes and launches the HTTP worker right from the notebook.
 
 ## API
 
