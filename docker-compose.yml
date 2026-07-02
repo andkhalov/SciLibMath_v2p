@@ -1,0 +1,17 @@
+services:
+  scilibmath:
+    build: .
+    container_name: scilibmath-v2p
+    ports:
+      - "${SCILIBMATH_PORT:-8102}:8102"
+    volumes:
+      - ./weights:/app/weights:ro
+    environment:
+      SCILIBMATH_DEVICE: ${SCILIBMATH_DEVICE:-cpu}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8102/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
