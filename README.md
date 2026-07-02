@@ -43,8 +43,9 @@ GPU is used automatically when available (`SCILIBMATH_DEVICE=cuda` to force).
 
 ### Jupyter notebooks
 
-- [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb) — minimal start:
-  weights + model + both modes, no extra setup.
+- [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb) — click through the
+  cells → get embeddings. Quick alternative to the worker deployment: no docker,
+  no server, model runs in the notebook.
 - [`notebooks/deploy_and_test.ipynb`](notebooks/deploy_and_test.ipynb) — full
   walkthrough: installs dependencies, downloads weights, embeds examples in both
   modes and launches the HTTP worker right from the notebook.
